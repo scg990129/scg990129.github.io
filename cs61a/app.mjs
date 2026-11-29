@@ -79,8 +79,8 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
 }
 `],m(["math_number",`// [Number Mode Sample] Best viewed with: Axes: On (100 world units = 1.0)
 fn draw(shape_slider: Int) -> List(Path) {
-  let x_max = 150 + shape_slider * 3
-  let amp = 50 + shape_slider * 2
+  let x_max = 50 + shape_slider * 4
+  let amp = 100
   let sin_rad = fn(x) { sin(x, pi) * amp / 100 }
   let cos_rad = fn(x) { cos(x, pi) * amp / 100 }
   let mirror = [
@@ -89,7 +89,7 @@ fn draw(shape_slider: Int) -> List(Path) {
 
   list.flatten([
     mirror,
-    // plot_range(sin_rad, x_max, 5),
+    plot_range(sin_rad, x_max, 5),
     // plot_range(cos_rad, x_max, 15),
     plot_range(e, x_max, 15),
     plot_range(ln, x_max, 30),
