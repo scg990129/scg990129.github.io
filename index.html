@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCG990129 — CS 61A Projects</title>
+  <meta name="description" content="CS 61A projects showcase: Animator and Hog Contest (GOAL = 50) Exact Nash DP strategy with interactive 50×50 heatmaps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-subtle: #f3f1ec;
+      --ink: #18181b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --border: #e4e1da;
+      --accent: #0f4c81;
+      --accent-hover: #0a365c;
+      --accent-soft: #eaf1f7;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 28px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    main {
+      flex: 1;
+      padding: 64px 0 80px;
+    }
+
+    .hero {
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 1.0625rem;
+      color: var(--ink-secondary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #c8c4ba;
+    }
+
+    .project-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .project-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-card:hover .card-link {
+      color: var(--accent-hover);
+    }
+
+    .arrow {
+      transition: transform 0.18s ease;
+    }
+
+    .project-card:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    footer {
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Bilingual visibility */
+    body[data-lang="zh"] .i18n-en { display: none; }
+    body[data-lang="en"] .i18n-zh { display: none; }
+    body[data-lang="both"] .i18n-en-block {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.92em;
+      color: var(--ink-muted);
+    }
+    body[data-lang="zh"] .i18n-en-block { display: none; }
+    body[data-lang="en"] .i18n-en-block { display: inline; }
+
+    @media (max-width: 720px) {
+      main { padding: 40px 0 56px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div class="container">
+    <header>
+      <div class="site-brand">scg990129.github.io</div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-lang-both" data-set-lang="both">雙語 / Both</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh" data-set-lang="zh">繁中</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" data-set-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>
+          <span class="i18n-zh">CS 61A 專案作品集</span>
+          <span class="i18n-en i18n-en-block">CS 61A Projects &amp; Experiments</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="i18n-zh">收錄 CS 61A 視覺化工具與 Hog Contest（GOAL = 50）精確 Nash 平衡動態規劃策略研究。</span>
+          <span class="i18n-en i18n-en-block">A collection of CS 61A interactive tools and the Hog Contest (GOAL = 50) Exact Nash DP strategy study.</span>
+        </p>
+      </section>
+
+      <section class="projects-grid" aria-label="Projects">
+        <a class="project-card" id="link-hog-contest" href="./hog_contest/">
+          <div class="card-meta">/hog_contest/</div>
+          <h2>
+            <span class="i18n-zh">Hog Contest — Exact Nash DP</span>
+            <span class="i18n-en">Hog Contest — Exact Nash DP</span>
+          </h2>
+          <p class="card-desc">
+            <span class="i18n-zh">針對 GOAL = 50 的精確馬可夫 Nash 平衡策略研究。包含完整中英文遊戲規則、互動式 50×50 最佳擲骰數與勝率熱圖、循環賽成果與專案檔案導覽。</span>
+            <span class="i18n-en i18n-en-block">Exact Markov Nash equilibrium solver for GOAL = 50. Features bilingual game rules, interactive 50×50 optimal dice &amp; win-rate heatmaps, tournament benchmarks, and project file references.</span>
+          </p>
+          <span class="card-link">
+            <span class="i18n-zh">前往專案頁面</span>
+            <span class="i18n-en">Open Hog Contest</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a class="project-card" id="link-cs61a-animator" href="./cs61a/">
+          <div class="card-meta">/cs61a/</div>
+          <h2>
+            <span class="i18n-zh">CS 61A Animator</span>
+            <span class="i18n-en">CS 61A Animator</span>
+          </h2>
+          <p class="card-desc">
+            <span class="i18n-zh">原有的 CS 61A 互動式動畫與視覺化工具頁面，完整保留於 /cs61a/ 路徑。</span>
+            <span class="i18n-en i18n-en-block">The existing CS 61A interactive animator and visualization tool, preserved at /cs61a/.</span>
+          </p>
+          <span class="card-link">
+            <span class="i18n-zh">開啟 Animator</span>
+            <span class="i18n-en">Open Animator</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 scg990129</span>
+      <a href="https://github.com/scg990129/scg990129.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.lang-btn');
+    function setLang(lang) {
+      document.body.dataset.lang = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === lang));
+      try { localStorage.setItem('site_lang', lang); } catch (_) {}
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.setLang)));
+    try {
+      const saved = localStorage.getItem('site_lang');
+      if (saved && ['both', 'zh', 'en'].includes(saved)) setLang(saved);
+    } catch (_) {}
+  </script>
+</body>
+</html>

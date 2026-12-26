@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS 61A Hog Contest (GOAL = 50) — Exact Nash DP</title>
+  <meta name="description" content="CS 61A Hog Contest Exact Nash Equilibrium DP strategy for GOAL = 50. Bilingual rules, interactive 50×50 heatmaps, tournament results, and project file index.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-lang="both">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../" id="link-back-home">← scg990129.github.io</a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#rules"><span class="i18n-zh">規則</span><span class="i18n-en">Rules</span></a>
+          <a href="#heatmaps"><span class="i18n-zh">熱圖</span><span class="i18n-en">Heatmaps</span></a>
+          <a href="#results"><span class="i18n-zh">對戰成果</span><span class="i18n-en">Results</span></a>
+          <a href="#files"><span class="i18n-zh">檔案與演算法</span><span class="i18n-en">Files &amp; DP</span></a>
+        </nav>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-lang-both" data-set-lang="both">雙語 / Both</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh" data-set-lang="zh">繁中</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" data-set-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="overview">
+      <div class="hero-eyebrow">CS 61A · Hog Contest · GOAL = 50</div>
+      <h1>
+        <span class="i18n-zh">Exact Nash DP 最佳化策略</span>
+        <span class="i18n-en i18n-en-block">Exact Nash DP Optimal Strategy</span>
+      </h1>
+      <p class="hero-lead">
+        <span class="i18n-zh">透過 Gauss-Seidel 逆向迭代求解 50×50 馬可夫零和賽局的精確 Nash 平衡，並將完整策略與動態目標分數最佳化壓縮至 1,661 bytes 提交。</span>
+        <span class="i18n-en i18n-en-block">Solving the exact Markov zero-sum Nash equilibrium for GOAL = 50 via Gauss-Seidel backward iteration, compressed to 1,661 bytes to keep the minimum target score.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#heatmaps">
+          <span class="i18n-zh">探索 50×50 互動熱圖</span>
+          <span class="i18n-en">Explore 50×50 Heatmaps</span>
+        </a>
+        <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/12ox5AYS9UNLLBbbVeraBL-EGIJhbATt0TiBaEv1eipg/edit" target="_blank" rel="noopener noreferrer" id="link-google-sheet">
+          <span class="i18n-zh">開啟 Google Sheets 試算表 ↗</span>
+          <span class="i18n-en">Open Google Sheets ↗</span>
+        </a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">62.70%</div>
+          <div class="metric-label">
+            <span class="i18n-zh"><code>Exact_DP</code> vs <code>Old_JY</code> 精確勝率（7/7 全勝）</span>
+            <span class="i18n-en i18n-en-block">Exact win rate vs Old_JY (7/7 undefeated)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">58.37%</div>
+          <div class="metric-label">
+            <span class="i18n-zh"><code>(0, 0)</code> 先手勝率（後手 <code>41.63%</code>）</span>
+            <span class="i18n-en i18n-en-block">First-player win rate at (0, 0) (2nd: 41.63%)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">14 / 0.338s</div>
+          <div class="metric-label">
+            <span class="i18n-zh">Gauss-Seidel 逆向迭代收斂輪數與耗時</span>
+            <span class="i18n-en i18n-en-block">Iterations &amp; runtime in explained DP solver</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">1,661 B</div>
+          <div class="metric-label">
+            <span class="i18n-zh">精簡提交版大小（維持 <code>GOAL = 50</code>）</span>
+            <span class="i18n-en i18n-en-block">Submitted file size (≤ 1,699 B keeps GOAL = 50)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Rules -->
+    <section id="rules">
+      <div class="section-header">
+        <h2>
+          <span class="i18n-zh">Hog Contest 遊戲規則</span>
+          <span class="i18n-en i18n-en-block">Hog Contest Game Rules</span>
+        </h2>
+        <p class="section-desc">
+          <span class="i18n-zh">中英文完整對照：基本玩法、動態目標分數懲罰與三項特殊得分機制。</span>
+          <span class="i18n-en i18n-en-block">Complete bilingual reference for basic play, size penalty, and special scoring mechanics.</span>
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card">
+          <h3>
+            <span class="i18n-zh">1. 基本玩法</span>
+            <span class="i18n-en">Basic Play</span>
+          </h3>
+          <p>
+            <span class="i18n-zh">兩位玩家輪流行動，每回合可選擇擲 <strong>0～10 顆公平六面骰</strong>（6-sided dice）。先達到或超過自己目標分數（<code>GOAL</code>）者獲勝。</span>
+            <span class="i18n-en i18n-en-block">Two players alternate turns choosing to roll 0 to 10 fair 6-sided dice. The first player to reach or exceed their target score (GOAL) wins.</span>
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <h3>
+            <span class="i18n-zh">2. 動態目標分數</span>
+            <span class="i18n-en">Dynamic Goal Size Penalty</span>
+          </h3>
+          <p>
+            <span class="i18n-zh">為防止硬編碼查表，比賽依 <code>final_strategy.py</code> 檔案大小決定各自的獲勝分數：</span>
+            <span class="i18n-en i18n-en-block">To prevent hardcoded lookup tables, each player's winning threshold depends on their file size in bytes:</span>
+          </p>
+          <div class="formula-box">target_score(bytes) = int(min(max(bytes / 10000 * 300, 50), 300))</div>
+          <p class="example-note">
+            <span class="i18n-zh">只要檔案大小 <strong>≤ 1,699 bytes</strong>（保守 <strong>≤ 1,666 bytes</strong>），目標分數就是最低的 <strong>50 分</strong>。</span>
+            <span class="i18n-en">Keeping the file ≤ 1,699 bytes (≤ 1,666 bytes safely) preserves the minimum GOAL of 50.</span>
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <h3>
+            <span class="i18n-zh">3. 悲傷播種</span>
+            <span class="i18n-en">Sow Sad</span>
+          </h3>
+          <p>
+            <span class="i18n-zh">擲 <strong>1～10 顆</strong>時觸發：只要這回合擲出的骰子中<strong>有任何一顆是 1</strong>，該回合得分一律只算 <strong>1 分</strong>；否則得分為所有骰子點數總和。</span>
+            <span class="i18n-en i18n-en-block">Triggered when rolling 1–10 dice: if any die shows 1, the turn score is 1. Otherwise, it is the sum of all dice rolled.</span>
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <h3>
+            <span class="i18n-zh">4. 野豬亂鬥</span>
+            <span class="i18n-en">Boar Brawl</span>
+          </h3>
+          <p>
+            <span class="i18n-zh">擲 <strong>0 顆</strong>時觸發：不擲骰子，改以確定性公式計算得分（分數小於 10 時十位數視為 0）：</span>
+            <span class="i18n-en i18n-en-block">Triggered when rolling 0 dice: deterministic score using the opponent's tens digit and your ones digit:</span>
+          </p>
+          <div class="formula-box">score = max(1, 3 * abs(opponent_tens_digit - my_ones_digit))</div>
+          <p class="example-note">
+            <span class="i18n-zh">例：我方 <code>4</code> 分、對手 <code>0</code> 分 → <code>3 * |0 - 4| = 12</code> 分。</span>
+            <span class="i18n-en">Example: Me = 4, Opp = 0 → 3 * |0 - 4| = 12 points.</span>
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <h3>
+            <span class="i18n-zh">5. 質數跳躍</span>
+            <span class="i18n-en">Sus Fuss</span>
+          </h3>
+          <p>
+            <span class="i18n-zh">每回合結算後觸發：若新總分的正因數個數（含 1 與本身）<strong>剛好有 3 或 4 個</strong>（sus 數），總分立刻跳升到<strong>大於該數的下一個質數</strong>。</span>
+            <span class="i18n-en i18n-en-block">After adding turn points, if the new score has exactly 3 or 4 positive divisors (a sus number), it jumps to the next prime strictly greater than it.</span>
+          </p>
+          <p class="example-note">
+            <span class="i18n-zh">例：<code>4</code>（因數 1, 2, 4）→ <code>5</code>；<code>6</code> → <code>7</code>；<code>8/9/10</code> → <code>11</code>；<code>49</code>（因數 1, 7, 49）→ <strong><code>53</code></strong>。因此在 <code>48</code> 分時即使觸發 Sow Sad 得 1 分變 49，也會直接跳 53 必勝！</span>
+            <span class="i18n-en">Examples: 4→5, 6→7, 8/9/10→11, 49→53 (so at score 48, even a Sow Sad 1-point roll hits 49 and jumps to 53 for a guaranteed win!).</span>
+          </p>
+        </article>
+
+        <article class="rule-card">
+          <h3>
+            <span class="i18n-zh">6. 競賽計分方式</span>
+            <span class="i18n-en">Tournament Scoring</span>
+          </h3>
+          <p>
+            <span class="i18n-zh">所有參賽策略進行循環賽，先後手由公平硬幣決定，並以<strong>精確期望勝率</strong>計算（完全消除隨機運氣），期望勝率嚴格大於 <strong><code>50.0001%</code></strong> 記為 1 勝。</span>
+            <span class="i18n-en i18n-en-block">Round-robin tournament using exact expected win rates (fair coin flip for first turn, zero variance). Strictly above 50.0001% counts as a win.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Heatmaps -->
+    <section id="heatmaps">
+      <div class="section-header">
+        <h2>
+          <span class="i18n-zh">50×50 策略與勝率熱圖</span>
+          <span class="i18n-en i18n-en-block">50×50 Strategy &amp; Win-Rate Heatmaps</span>
+        </h2>
+        <p class="section-desc">
+          <span class="i18n-zh">以下互動式熱圖由精確 Nash DP 直接計算（<code>dp_data.json</code>），與 Google Sheets 試算表雙分頁結構一致。滑鼠移至任意格子或點擊固定即可檢視細節。</span>
+          <span class="i18n-en i18n-en-block">Interactive heatmaps computed directly from exact Nash DP (dp_data.json), matching both tabs of the Google Sheet. Hover or click any cell to inspect exact values.</span>
+        </p>
+      </div>
+
+      <div class="heatmap-toolbar">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-dice" role="tab">MyTurn_Dice (0–10)</button>
+          <button type="button" class="tab-btn" id="tab-winrate" role="tab">OppTurn_WinRate (%)</button>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="btn-toggle-sheet">
+            <span class="i18n-zh">顯示 / 隱藏 Google Sheets 內嵌</span>
+            <span class="i18n-en">Toggle Sheet Embed</span>
+          </button>
+          <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/12ox5AYS9UNLLBbbVeraBL-EGIJhbATt0TiBaEv1eipg/edit" target="_blank" rel="noopener noreferrer">
+            Google Sheets ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="heatmap-layout">
+        <div class="heatmap-panel">
+          <div class="canvas-wrap">
+            <canvas id="heatmap-canvas" width="500" height="500" aria-label="50x50 Exact Nash DP Heatmap"></canvas>
+          </div>
+          <div class="axis-caption">
+            <span id="axis-y-label">Y: My Score (0–49)</span>
+            <span id="axis-x-label">X: Opponent Score (0–49)</span>
+          </div>
+          <div class="legend-bar">
+            <span id="legend-min">0 (Boar Brawl)</span>
+            <div class="legend-gradient" id="legend-gradient"></div>
+            <span id="legend-mid">5</span>
+            <span id="legend-max">10 dice</span>
+          </div>
+        </div>
+
+        <aside class="inspector-card" aria-live="polite">
+          <h3>
+            <span class="i18n-zh">狀態檢視器</span>
+            <span class="i18n-en">Cell Inspector</span>
+          </h3>
+          <div class="inspector-row">
+            <span class="inspector-key">(Me, Opp)</span>
+            <span class="inspector-val" id="insp-state">(0, 0)</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-key">
+              <span class="i18n-zh">最佳擲骰數</span>
+              <span class="i18n-en">Optimal Dice</span>
+            </span>
+            <span class="inspector-val" id="insp-dice">—</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-key">
+              <span class="i18n-zh">對手回合我方勝率</span>
+              <span class="i18n-en">Opp-Turn Win Rate</span>
+            </span>
+            <span class="inspector-val" id="insp-wr">—</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-key">Boar Brawl (k=0)</span>
+            <span class="inspector-val" id="insp-boar">—</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-key">Sow Sad (+1)</span>
+            <span class="inspector-val" id="insp-sus">—</span>
+          </div>
+          <p class="inspector-hint" id="inspector-hint">
+            <span class="i18n-zh">點擊熱圖任意格子可鎖定該分數狀態；移開滑鼠後自動回到鎖定格。</span>
+            <span class="i18n-en i18n-en-block">Click any cell to pin it; moving the mouse away returns to the pinned state.</span>
+          </p>
+        </aside>
+      </div>
+
+      <div class="sheet-embed-wrap hidden" id="sheet-embed-wrap">
+        <iframe
+          data-src="https://docs.google.com/spreadsheets/d/12ox5AYS9UNLLBbbVeraBL-EGIJhbATt0TiBaEv1eipg/preview"
+          title="CS 61A Hog Contest 50x50 Strategy and Win Rate Google Sheet"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results">
+      <div class="section-header">
+        <h2>
+          <span class="i18n-zh">專案核心成果與對戰勝率（GOAL = 50）</span>
+          <span class="i18n-en i18n-en-block">Exact Expected Win Rates &amp; Benchmarks</span>
+        </h2>
+        <p class="section-desc">
+          <span class="i18n-zh">精確馬可夫期望勝率（公平先後手）與 10,000 場 <code>dice.six_sided</code> 蒙地卡羅模擬對照。</span>
+          <span class="i18n-en i18n-en-block">Exact Markov expected win rates (fair coin flip) compared against 10,000 Monte Carlo simulations.</span>
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Matchup / 策略對戰</th>
+              <th>Exact Win Rate / 精確勝率</th>
+              <th>10,000 Sims / 模擬</th>
+              <th>Note / 說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Exact_DP(True)</code> vs <code>Old_JY(1147B)</code></td>
+              <td><strong>0.626985922365</strong> vs 0.373014077635</td>
+              <td><code>0.6270</code></td>
+              <td><span class="badge-win">7/7 全勝</span></td>
+            </tr>
+            <tr>
+              <td><code>Math_Heur(False)</code> vs <code>Old_JY(1147B)</code></td>
+              <td><strong>0.5939</strong></td>
+              <td><code>0.5949</code></td>
+              <td><span class="badge-info">6/7 勝</span></td>
+            </tr>
+            <tr>
+              <td><code>Math_Heur(False)</code> vs <code>Exact_DP(True)</code></td>
+              <td>0.4675 (Exact_DP: <strong>0.5325</strong>)</td>
+              <td>—</td>
+              <td>Exact DP edge</td>
+            </tr>
+            <tr>
+              <td><code>Exact_DP</code> vs <code>Always_4</code></td>
+              <td><strong>0.708504</strong></td>
+              <td>—</td>
+              <td>Exact Markov verified</td>
+            </tr>
+            <tr>
+              <td><code>Exact_DP</code> vs <code>Always_5</code></td>
+              <td><strong>0.688662</strong></td>
+              <td>—</td>
+              <td>Exact Markov verified</td>
+            </tr>
+            <tr>
+              <td><code>Exact_DP</code> vs <code>Always_6</code></td>
+              <td><strong>0.635815</strong></td>
+              <td>—</td>
+              <td>Exact Markov verified</td>
+            </tr>
+            <tr>
+              <td><code>Exact_DP</code> vs <code>Sus_Basic</code></td>
+              <td><strong>0.630907</strong></td>
+              <td>—</td>
+              <td>Exact Markov verified</td>
+            </tr>
+            <tr>
+              <td><code>Exact_DP</code> vs <code>Boar_Basic</code></td>
+              <td><strong>0.623849</strong></td>
+              <td>—</td>
+              <td>Exact Markov verified</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        <span class="i18n-zh">註：前三列為專案報告之 8 方循環賽精確數據與 10,000 場模擬結果；<code>Always_4/5/6</code>、<code>Sus_Basic</code> 與 <code>Boar_Basic</code> 為本頁以 Python 精確馬可夫評估重新驗證之基準值。</span>
+        <span class="i18n-en i18n-en-block">Note: The top three rows are the reported 8-way round-robin &amp; 10,000-game simulation figures; baseline rows (Always_4/5/6, Sus_Basic, Boar_Basic) are verified via exact Markov evaluation.</span>
+      </p>
+    </section>
+
+    <!-- Algorithm & Files -->
+    <section id="files">
+      <div class="section-header">
+        <h2>
+          <span class="i18n-zh">演算法原理與專案檔案</span>
+          <span class="i18n-en i18n-en-block">Algorithm Overview &amp; Project Files</span>
+        </h2>
+      </div>
+
+      <div class="algo-box">
+        <h3>Bellman Optimality &amp; Gauss-Seidel DP</h3>
+        <p>
+          <span class="i18n-zh">狀態空間為 <code>(me, opp) ∈ [0..49] × [0..49]</code> 共 2,500 個狀態。對於每個狀態，枚舉擲骰數 <code>k ∈ {0, 1, …, 10}</code>，套用 Boar Brawl（k=0）或 Sow Sad 精確機率分佈（k≥1）與 Sus Fuss 質數跳躍，最大化對手回合的損失：</span>
+          <span class="i18n-en i18n-en-block">Over the 2,500 non-terminal states (me, opp) ∈ [0..49]², evaluate every action k ∈ {0..10} with exact Sow Sad / Boar Brawl distributions and Sus Fuss jumps to maximize:</span>
+        </p>
+        <div class="formula-box">V[me][opp] = max_{k ∈ 0..10} Σ P(score' | me, opp, k) · (1 if score' ≥ 50 else 1 - V[opp][score'])</div>
+        <p style="margin-bottom:0; font-size:0.9rem;">
+          <span class="i18n-zh"><code>final_strategy.py</code> 同時內建 <code>USE_EXACT_DP</code> 開關，可一鍵切換精確 Nash DP 與輕量 Logistic 數學啟發式策略，且兩版 2,500 個狀態的輸出 100% 一致。</span>
+          <span class="i18n-en">The submitted final_strategy.py includes a USE_EXACT_DP flag to toggle between Exact Nash DP and the lightweight Logistic heuristic, matching all 2,500 states identically.</span>
+        </p>
+      </div>
+
+      <div class="files-grid">
+        <div class="file-card">
+          <div class="file-name">final_strategy_dp_explained.py</div>
+          <p class="file-desc">
+            <span class="i18n-zh">純 <code>Exact_DP</code> 完整解說版（易讀變數名稱 + 繁體中文註解 + 示範與驗證）。</span>
+            <span class="i18n-en">Fully commented Exact_DP solver with readable names and verification demos.</span>
+          </p>
+          <span class="file-status">來源：<code>hog_contest/final_strategy_dp_explained.py</code></span>
+        </div>
+
+        <div class="file-card">
+          <div class="file-name">final_strategy.py</div>
+          <p class="file-desc">
+            <span class="i18n-zh">精簡提交版（1,661 bytes，維持 <code>GOAL = 50</code>，含 <code>USE_EXACT_DP</code> 開關）。</span>
+            <span class="i18n-en">Compact 1,661-byte submission keeping GOAL = 50 with USE_EXACT_DP toggle.</span>
+          </p>
+          <span class="file-status">來源：<code>hog_contest/final_strategy.py</code></span>
+        </div>
+
+        <div class="file-card">
+          <div class="file-name">old_final_strategy.py</div>
+          <p class="file-desc">
+            <span class="i18n-zh">舊版基準程式碼（1,147 bytes，<code>PLAYER_NAME = 'JY'</code>）。</span>
+            <span class="i18n-en">Previous baseline strategy (1,147 bytes, PLAYER_NAME = 'JY').</span>
+          </p>
+          <span class="file-status">來源：<code>hog_contest/old_final_strategy.py</code></span>
+        </div>
+
+        <div class="file-card">
+          <div class="file-name">STRATEGY_EXPLAINED.md</div>
+          <p class="file-desc">
+            <span class="i18n-zh">繁體中文統計與演算法詳解（含舊版問題診斷、Bellman DP、Logistic 啟發式與對戰結果）。</span>
+            <span class="i18n-en">Detailed Chinese write-up covering diagnostics, Bellman DP, Logistic heuristic, and results.</span>
+          </p>
+          <span class="file-status">來源：<code>hog_contest/STRATEGY_EXPLAINED.md</code></span>
+        </div>
+
+        <div class="file-card">
+          <div class="file-name">tests/test_competition.py</div>
+          <p class="file-desc">
+            <span class="i18n-zh">精確馬可夫勝率評估、10,000 場蒙地卡羅模擬與 8 方循環賽測試套件。</span>
+            <span class="i18n-en">Exact Markov evaluation, 10,000-game Monte Carlo, and 8-way round-robin test suite.</span>
+          </p>
+          <span class="file-status">來源：<code>hog_contest/tests/test_competition.py</code></span>
+        </div>
+
+        <div class="file-card">
+          <div class="file-name">dice.py</div>
+          <p class="file-desc">
+            <span class="i18n-zh">骰子工具模組，供 <code>test_competition.py</code> 獨立執行使用。</span>
+            <span class="i18n-en">Standalone dice helper module for running test_competition.py.</span>
+          </p>
+          <span class="file-status">來源：<code>hog_contest/dice.py</code></span>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <span class="i18n-zh"><strong>檔案同步說明：</strong>上述原始碼檔案目前位於你的本機電腦（<code>/Users/jacob/Desktop/[mid-term3]CS61A OCT27/hog_contest</code>），上傳或複製到本倉庫的 <code>hog_contest/</code> 目錄後即可直接在此提供下載連結。互動熱圖資料已由 <code>dp_data.json</code> 即時驅動。</span>
+        <span class="i18n-en i18n-en-block">Note: The Python/Markdown source files reside on your local machine (/Users/jacob/Desktop/[mid-term3]CS61A OCT27/hog_contest). Once uploaded or pushed into hog_contest/, direct download links can be enabled. Interactive heatmaps are live-powered by dp_data.json.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>CS 61A Hog Contest · Exact Nash DP (GOAL = 50)</span>
+      <div style="display:flex; gap:16px;">
+        <a href="../">Home</a>
+        <a href="../cs61a/">CS 61A Animator</a>
+        <a href="https://github.com/scg990129/scg990129.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
