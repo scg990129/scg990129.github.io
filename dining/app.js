@@ -428,7 +428,7 @@
       : '- (No explicit exclusions selected.)';
 
     const scheduleBlock = scheduleToggle.checked
-      ? `- Optional recurring schedule: Run automatically every ${scheduleDay.value} around ${scheduleTime.value} (\`America/Los_Angeles\`).\n- Do not ask me for next week's instructions after completing the run; simply wait for the next scheduled execution.`
+      ? `- Optional recurring schedule: Run automatically every ${scheduleDay.value} around ${scheduleTime.value} (\`America/San_Francisco\`).\n- Do not ask me for next week's instructions after completing the run; simply wait for the next scheduled execution.`
       : `- Execution mode: One-off manual run (no recurring schedule requested).`;
 
     return `Run an automated weekly "UC Berkeley Dining Featured Food Tracker" for me. Complete all steps end-to-end without asking me to open web pages, switch dates, or provide screenshots.
@@ -473,7 +473,7 @@ Check https://dining.berkeley.edu/about-us/special-events/ and summarize:
 
 [6. Weekly Report Format]
 Only include dishes verified on the official menu. Even if no items are an exact match, still list verified notable/featured items. Include:
-- Check date/time and target serving date range (\`America/Los_Angeles\`).
+- Check date/time and target serving date range (\`America/San_Francisco\`).
 - Operating hours or break/closure status for ${formatList(halls.length ? halls : ['all four dining halls'])}.
 - A recommendation table with columns:
   | Date | Dining Hall | Meal Period | Dish | Match Level (Exact / Similar) | Highlights |
