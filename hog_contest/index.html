@@ -53,12 +53,12 @@
         </a>
       </div>
 
-      <div class="metrics-grid">
-        <div class="metric-card">
+      <div class="metrics-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="metric-card" hidden style="display: none;">
           <div class="metric-value">62.70%</div>
           <div class="metric-label">
-            <span class="i18n-zh"><code>Exact_DP</code> vs <code>Old_JY</code> 精確勝率（7/7 全勝）</span>
-            <span class="i18n-en i18n-en-block">Exact win rate vs Old_JY (7/7 undefeated)</span>
+            <span class="i18n-zh"><code>Exact_DP</code> 精確勝率（7/7 全勝）</span>
+            <span class="i18n-en i18n-en-block">Exact win rate (7/7 undefeated)</span>
           </div>
         </div>
         <div class="metric-card">
@@ -390,8 +390,8 @@
         <div class="file-card">
           <div class="file-name">old_final_strategy.py</div>
           <p class="file-desc">
-            <span class="i18n-zh">舊版基準程式碼（1,147 bytes，<code>PLAYER_NAME = 'JY'</code>）。</span>
-            <span class="i18n-en">Previous baseline strategy (1,147 bytes, PLAYER_NAME = 'JY').</span>
+            <span class="i18n-zh">舊版基準程式碼（1,147 bytes）。</span>
+            <span class="i18n-en">Previous baseline strategy (1,147 bytes).</span>
           </p>
           <span class="file-status">來源：<code>hog_contest/old_final_strategy.py</code></span>
         </div>
