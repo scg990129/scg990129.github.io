@@ -258,6 +258,116 @@
         'zh-Hans': '水煮西兰花、抱子甘蓝、清炒卷心菜、烤胡萝卜、四季豆等'
       },
       promptText: '**Plain steamed or basic roasted/sautéed vegetable sides** (Steamed Broccoli, Brussels Sprouts, Stir Fried Cabbage, Roasted Carrots, Sauteed Green Beans, Grilled Eggplant, Root Vegetables, Steamed Peas and Carrots).'
+    },
+    {
+      id: 'pork',
+      state: 'neutral',
+      name: { en: 'Pork', 'zh-Hant': '豬肉（Pork）', 'zh-Hans': '猪肉（Pork）' },
+      desc: {
+        en: 'e.g., roasted pork, char siu, pork belly, bacon, ham',
+        'zh-Hant': '例如：烤豬肉、叉燒、五花肉、培根、火腿',
+        'zh-Hans': '例如：烤猪肉、叉烧、五花肉、培根、火腿'
+      },
+      promptText: '**Pork** (e.g., roasted pork, char siu, pork belly, bacon, ham).'
+    },
+    {
+      id: 'beef',
+      state: 'neutral',
+      name: { en: 'Beef', 'zh-Hant': '牛肉（Beef）', 'zh-Hans': '牛肉（Beef）' },
+      desc: {
+        en: 'e.g., braised beef, steak, beef stir-fry, meatballs',
+        'zh-Hant': '例如：燉牛肉、牛排、炒牛肉、牛肉丸',
+        'zh-Hans': '例如：炖牛肉、牛排、炒牛肉、牛肉丸'
+      },
+      promptText: '**Beef** (e.g., braised beef, steak, beef stir-fry, meatballs).'
+    },
+    {
+      id: 'fish',
+      state: 'neutral',
+      name: { en: 'Fish (other than Salmon)', 'zh-Hant': '魚類（Fish）', 'zh-Hans': '鱼类（Fish）' },
+      desc: {
+        en: 'e.g., cod, tilapia, tuna, white fish entrées',
+        'zh-Hant': '例如：鱈魚、吳郭魚、鮪魚等其他魚類主餐',
+        'zh-Hans': '例如：鳕鱼、罗非鱼、金枪鱼等其他鱼类主菜'
+      },
+      promptText: '**Fish** (e.g., cod, tilapia, tuna, baked/grilled white fish entrées).'
+    },
+    {
+      id: 'chinese',
+      state: 'neutral',
+      name: { en: 'Chinese cuisine', 'zh-Hant': '中式料理（Chinese）', 'zh-Hans': '中式料理（Chinese）' },
+      desc: {
+        en: 'e.g., stir-fries, braised dishes, dumplings, noodles',
+        'zh-Hant': '例如：熱炒、紅燒、餃子、炒麵、湯麵',
+        'zh-Hans': '例如：热炒、红烧、饺子、炒面、汤面'
+      },
+      promptText: '**Chinese cuisine** (e.g., stir-fries, braised dishes, dumplings, noodles).'
+    },
+    {
+      id: 'japanese',
+      state: 'neutral',
+      name: { en: 'Japanese cuisine', 'zh-Hant': '日式料理（Japanese）', 'zh-Hans': '日式料理（Japanese）' },
+      desc: {
+        en: 'e.g., teriyaki, katsu, ramen, udon, miso dishes',
+        'zh-Hant': '例如：照燒、炸豬排、拉麵、烏龍麵、味噌料理',
+        'zh-Hans': '例如：照烧、炸猪排、拉面、乌冬面、味增料理'
+      },
+      promptText: '**Japanese cuisine** (e.g., teriyaki, katsu, ramen, udon, miso dishes).'
+    },
+    {
+      id: 'european-italian',
+      state: 'neutral',
+      name: { en: 'European / Italian cuisine', 'zh-Hant': '歐式／義式料理（European / Italian）', 'zh-Hans': '欧式／意式料理（European / Italian）' },
+      desc: {
+        en: 'e.g., pasta, lasagna, roasted meats, Mediterranean herbs',
+        'zh-Hant': '例如：義大利麵、千層麵、歐式燉肉、義式香草料理',
+        'zh-Hans': '例如：意大利面、千层面、欧式炖肉、意式香草料理'
+      },
+      promptText: '**European / Italian cuisine** (e.g., pasta, lasagna, roasted entrées, herb-baked dishes).'
+    },
+    {
+      id: 'middle-eastern',
+      state: 'neutral',
+      name: { en: 'Middle Eastern cuisine', 'zh-Hant': '中東料理（Middle Eastern）', 'zh-Hans': '中东料理（Middle Eastern）' },
+      desc: {
+        en: 'e.g., falafel, shawarma, kebab, hummus bowls, tahini',
+        'zh-Hant': '例如：鷹嘴豆泥餅、沙威瑪、烤肉串、中東香料碗',
+        'zh-Hans': '例如：鹰嘴豆泥饼、沙威玛、烤肉串、中东香料碗'
+      },
+      promptText: '**Middle Eastern cuisine** (e.g., falafel, shawarma, kebab, hummus bowls, tahini dishes).'
+    },
+    {
+      id: 'indian-south-asian',
+      state: 'neutral',
+      name: { en: 'Indian / South Asian cuisine', 'zh-Hant': '印度／南亞料理（Indian / South Asian）', 'zh-Hans': '印度／南亚料理（Indian / South Asian）' },
+      desc: {
+        en: 'e.g., curry, tikka masala, biryani, dal, naan',
+        'zh-Hant': '例如：咖哩、瑪薩拉、香料飯（Biryani）、扁豆燉菜、烤餅',
+        'zh-Hans': '例如：咖喱、玛萨拉、香料饭（Biryani）、扁豆炖菜、烤饼'
+      },
+      promptText: '**Indian / South Asian cuisine** (e.g., curry, tikka masala, biryani, dal, naan).'
+    },
+    {
+      id: 'halal',
+      state: 'neutral',
+      name: { en: 'Halal', 'zh-Hant': '清真（Halal）', 'zh-Hans': '清真（Halal）' },
+      desc: {
+        en: 'Dishes labeled Halal on the official dining menu',
+        'zh-Hant': '官方菜單標示為 Halal 的餐點',
+        'zh-Hans': '官方菜单标示为 Halal 的餐点'
+      },
+      promptText: '**Halal** (dishes labeled Halal on the official UC Berkeley Dining menu).'
+    },
+    {
+      id: 'african',
+      state: 'neutral',
+      name: { en: 'African cuisine', 'zh-Hant': '非洲料理（African）', 'zh-Hans': '非洲料理（African）' },
+      desc: {
+        en: 'e.g., jollof rice, Moroccan tagine, Ethiopian stews, berbere spices',
+        'zh-Hant': '例如：西非香料飯、摩洛哥塔吉鍋、衣索比亞燉菜',
+        'zh-Hans': '例如：西非香料饭、摩洛哥塔吉锅、埃塞俄比亚炖菜'
+      },
+      promptText: '**African cuisine** (e.g., jollof rice, Moroccan tagine, Ethiopian stews, berbere-spiced dishes).'
     }
   ];
 
