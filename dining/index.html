@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UC Berkeley Dining Featured Food Tracker — Prompt Builder</title>
+  <meta name="description" content="Interactive prompt builder for the automated weekly UC Berkeley Dining Featured Food Tracker. Customize language, remind/ignore food preferences, recipient email, and schedule.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="back-link" href="../" id="link-back-home">← scg990129.github.io</a>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-lang-en" data-lang="en">English</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh-hant" data-lang="zh-Hant">繁體中文</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh-hans" data-lang="zh-Hans">简体中文</button>
+        <button type="button" class="lang-btn" id="btn-lang-both" data-lang="both">Both / 雙語</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">UC Berkeley Dining · Automated Weekly Tracker</div>
+      <h1 data-i18n="title">Featured Food Tracker Prompt Builder</h1>
+      <p class="hero-lead" data-i18n="lead">Customize your output language, food preferences (Remind / Ignore), recipient email, and schedule to generate a ready-to-use prompt for your AI agent.</p>
+    </section>
+
+    <div class="builder-layout">
+      <!-- Left controls -->
+      <div class="controls-stack">
+        <!-- Food Preferences -->
+        <section class="panel" aria-labelledby="food-panel-title">
+          <div class="panel-header">
+            <h2 class="panel-title" id="food-panel-title" data-i18n="foodTitle">Food Preferences</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-foods" data-i18n="resetBtn">Reset Defaults</button>
+          </div>
+          <p class="panel-subtitle" data-i18n="foodSub">Choose Remind (prioritize), Ignore (exclude), or Neutral for each category, or add your own custom dishes.</p>
+
+          <div class="food-list" id="food-list"></div>
+
+          <div class="add-food-form">
+            <input type="text" class="text-input" id="custom-food-input" placeholder="Add custom dish or ingredient (e.g., Matcha, Poke)..." aria-label="Custom dish or ingredient">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-remind" data-i18n="addRemindBtn">+ Remind</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-ignore" data-i18n="addIgnoreBtn">+ Ignore</button>
+          </div>
+        </section>
+
+        <!-- Email -->
+        <section class="panel" aria-labelledby="email-panel-title">
+          <div class="panel-header" style="margin-bottom: 10px;">
+            <h2 class="panel-title" id="email-panel-title" data-i18n="emailTitle">Recipient Email &amp; Delivery</h2>
+          </div>
+          <label class="field-label" for="recipient-email" data-i18n="emailLabel">Email address</label>
+          <input type="email" class="text-input full-width" id="recipient-email" placeholder="you@berkeley.edu">
+          <p class="field-help" data-i18n="emailHelp">Leave blank to keep the [RECIPIENT_EMAIL] placeholder in the generated prompt.</p>
+        </section>
+
+        <!-- Advanced Options -->
+        <details class="advanced-details" id="advanced-options">
+          <summary data-i18n="advancedSummary">Advanced Options (Meal Periods, Dining Halls &amp; Schedule)</summary>
+          <div class="advanced-body">
+            <div>
+              <span class="field-label" data-i18n="mealsLabel">Meal Periods to Inspect</span>
+              <div class="checkbox-grid">
+                <label class="check-label"><input type="checkbox" name="meal-period" value="Breakfast"> Breakfast</label>
+                <label class="check-label"><input type="checkbox" name="meal-period" value="Brunch" checked> Brunch</label>
+                <label class="check-label"><input type="checkbox" name="meal-period" value="Lunch" checked> Lunch</label>
+                <label class="check-label"><input type="checkbox" name="meal-period" value="Dinner" checked> Dinner</label>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label" data-i18n="hallsLabel">Dining Halls to Check</span>
+              <div class="checkbox-grid">
+                <label class="check-label"><input type="checkbox" name="dining-hall" value="Café 3" checked> Café 3</label>
+                <label class="check-label"><input type="checkbox" name="dining-hall" value="Crossroads" checked> Crossroads</label>
+                <label class="check-label"><input type="checkbox" name="dining-hall" value="Foothill" checked> Foothill</label>
+                <label class="check-label"><input type="checkbox" name="dining-hall" value="Clark Kerr" checked> Clark Kerr</label>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label" data-i18n="scheduleLabel">Optional Recurring Schedule</span>
+              <label class="check-label" style="margin-bottom: 10px;">
+                <input type="checkbox" id="schedule-enabled" checked>
+                <span data-i18n="scheduleEnable">Include weekly recurring schedule instruction</span>
+              </label>
+              <div class="schedule-row">
+                <select class="select-input" id="schedule-day" aria-label="Schedule day">
+                  <option value="Sunday" selected>Sunday</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+                <input type="text" class="text-input" id="schedule-time" value="10:45 AM" style="width: 130px;" aria-label="Schedule time">
+                <span style="font-size: 0.82rem; color: var(--ink-muted);">America/Los_Angeles</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Right sticky prompt preview -->
+      <section class="panel preview-sticky" aria-labelledby="preview-panel-title">
+        <div class="panel-header">
+          <h2 class="panel-title" id="preview-panel-title" data-i18n="previewTitle">Generated Prompt</h2>
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-copy-prompt" data-i18n="copyBtn">Copy Prompt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-download-prompt" data-i18n="downloadBtn">Download .txt</button>
+          </div>
+        </div>
+        <pre class="prompt-output" id="prompt-output"></pre>
+        <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Instructions -->
+    <section class="instructions-section" id="how-to-use">
+      <h2 data-i18n="howTitle">How to Use This Prompt</h2>
+      <p class="hero-lead" data-i18n="howSub">Three quick steps to run your weekly UC Berkeley Dining Featured Food Tracker.</p>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">STEP 01</div>
+          <h3 data-i18n="s1Title">1. Configure Preferences</h3>
+          <p data-i18n="s1Desc">Pick your output language, mark dishes as Remind or Ignore (or add custom ones), and enter your email address.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">STEP 02</div>
+          <h3 data-i18n="s2Title">2. Copy the Prompt</h3>
+          <p data-i18n="s2Desc">Click "Copy Prompt" (or download the .txt file) once the preview matches what you want to track.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">STEP 03</div>
+          <h3 data-i18n="s3Title">3. Paste into an AI Agent</h3>
+          <p data-i18n="s3Desc">Paste the prompt into an AI agent with HTTP/web fetch and optional email/cron scheduling to receive your verified weekly report automatically.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>UC Berkeley Dining Featured Food Tracker</span>
+      <div style="display:flex; gap:16px;">
+        <a href="https://dining.berkeley.edu/menus/" target="_blank" rel="noopener noreferrer">Official Menus ↗</a>
+        <a href="../">Home</a>
+        <a href="https://github.com/scg990129/scg990129.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
