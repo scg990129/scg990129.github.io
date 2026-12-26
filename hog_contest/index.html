@@ -19,7 +19,7 @@
           <a href="#rules"><span class="i18n-zh">規則</span><span class="i18n-en">Rules</span></a>
           <a href="#heatmaps"><span class="i18n-zh">熱圖</span><span class="i18n-en">Heatmaps</span></a>
           <a href="#results"><span class="i18n-zh">對戰成果</span><span class="i18n-en">Results</span></a>
-          <a href="#files"><span class="i18n-zh">檔案與演算法</span><span class="i18n-en">Files &amp; DP</span></a>
+          <a href="#files" hidden style="display: none;"><span class="i18n-zh">檔案與演算法</span><span class="i18n-en">Files &amp; DP</span></a>
         </nav>
       </div>
       <div class="lang-toggle" role="group" aria-label="Language switcher">
@@ -299,18 +299,6 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>Exact_DP(True)</code> vs <code>Old_JY(1147B)</code></td>
-              <td><strong>0.626985922365</strong> vs 0.373014077635</td>
-              <td><code>0.6270</code></td>
-              <td><span class="badge-win">7/7 全勝</span></td>
-            </tr>
-            <tr>
-              <td><code>Math_Heur(False)</code> vs <code>Old_JY(1147B)</code></td>
-              <td><strong>0.5939</strong></td>
-              <td><code>0.5949</code></td>
-              <td><span class="badge-info">6/7 勝</span></td>
-            </tr>
-            <tr>
               <td><code>Math_Heur(False)</code> vs <code>Exact_DP(True)</code></td>
               <td>0.4675 (Exact_DP: <strong>0.5325</strong>)</td>
               <td>—</td>
@@ -350,13 +338,13 @@
         </table>
       </div>
       <p class="table-note">
-        <span class="i18n-zh">註：前三列為專案報告之 8 方循環賽精確數據與 10,000 場模擬結果；<code>Always_4/5/6</code>、<code>Sus_Basic</code> 與 <code>Boar_Basic</code> 為本頁以 Python 精確馬可夫評估重新驗證之基準值。</span>
-        <span class="i18n-en i18n-en-block">Note: The top three rows are the reported 8-way round-robin &amp; 10,000-game simulation figures; baseline rows (Always_4/5/6, Sus_Basic, Boar_Basic) are verified via exact Markov evaluation.</span>
+        <span class="i18n-zh">註：第一列為專案報告之精確數據；<code>Always_4/5/6</code>、<code>Sus_Basic</code> 與 <code>Boar_Basic</code> 為本頁以 Python 精確馬可夫評估重新驗證之基準值。</span>
+        <span class="i18n-en i18n-en-block">Note: The top row is the reported exact figure; baseline rows (Always_4/5/6, Sus_Basic, Boar_Basic) are verified via exact Markov evaluation.</span>
       </p>
     </section>
 
     <!-- Algorithm & Files -->
-    <section id="files">
+    <section id="files" hidden style="display: none;">
       <div class="section-header">
         <h2>
           <span class="i18n-zh">演算法原理與專案檔案</span>
