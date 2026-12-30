@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft Office Legacy OS Support — Windows 7 &amp; Older macOS</title>
+  <meta name="description" content="Microsoft Office installation and maintenance guide for Windows 7 (ODT setup.exe, install_office.bat, interactive office365config.xml builder, AI prompt) and older macOS (Ventura 13, Monterey 12).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-lang="both">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="back-link" href="../" id="link-back-home">← scg990129.github.io</a>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-lang-both" data-set-lang="both">雙語 / Both</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh-hant" data-set-lang="zh-Hant">繁體中文</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh-hans" data-set-lang="zh-Hans">简体中文</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" data-set-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">IT Maintenance · /office/</div>
+      <h1>
+        <span class="i18n-tc">Microsoft Office 舊版系統安裝與維護指南</span>
+        <span class="i18n-sc">Microsoft Office 旧版系统安装与维护指南</span>
+        <span class="i18n-en i18n-en-block">Microsoft Office Legacy OS Support</span>
+      </h1>
+      <p class="hero-lead">
+        <span class="i18n-tc">整理舊版 macOS（Ventura 13、Monterey 12）最後支援版本下載資訊，以及 Windows 7 離線部署工具（ODT）、選單式 <code class="mono">install_office.bat</code>、互動式 <code class="mono">office365config.xml</code> 產生器與 AI 協助 Prompt。</span>
+        <span class="i18n-sc">整理旧版 macOS（Ventura 13、Monterey 12）最后支持版本下载信息，以及 Windows 7 离线部署工具（ODT）、菜单式 <code class="mono">install_office.bat</code>、交互式 <code class="mono">office365config.xml</code> 生成器与 AI 协助 Prompt。</span>
+        <span class="i18n-en i18n-en-block">Reference builds for older macOS (Ventura 13, Monterey 12) and a complete Windows 7 toolkit featuring ODT commands, a menu-driven <code class="mono">install_office.bat</code>, an interactive <code class="mono">office365config.xml</code> builder, and a copy-ready AI prompt.</span>
+      </p>
+      <nav class="quick-nav" aria-label="Section shortcuts">
+        <a class="chip-link" href="#macos">
+          <span class="i18n-tc">macOS 支援版本</span>
+          <span class="i18n-sc">macOS 支持版本</span>
+          <span class="i18n-en">macOS Builds</span>
+        </a>
+        <a class="chip-link" href="#windows7">
+          <span class="i18n-tc">Windows 7 安裝與 .bat</span>
+          <span class="i18n-sc">Windows 7 安装与 .bat</span>
+          <span class="i18n-en">Windows 7 &amp; .bat</span>
+        </a>
+        <a class="chip-link" href="#xml-builder">
+          <span class="i18n-tc">XML 互動產生器</span>
+          <span class="i18n-sc">XML 交互生成器</span>
+          <span class="i18n-en">XML Builder</span>
+        </a>
+        <a class="chip-link" href="#xml-guide">
+          <span class="i18n-tc">XML 註解教學</span>
+          <span class="i18n-sc">XML 注释教程</span>
+          <span class="i18n-en">XML Comment Guide</span>
+        </a>
+        <a class="chip-link" href="#ai-prompt">
+          <span class="i18n-tc">AI 協助 Prompt</span>
+          <span class="i18n-sc">AI 协助 Prompt</span>
+          <span class="i18n-en">AI Prompt</span>
+        </a>
+      </nav>
+    </section>
+
+    <div class="stack">
+      <!-- macOS Section -->
+      <section class="panel" id="macos" aria-labelledby="macos-title">
+        <span class="panel-tag">macOS</span>
+        <h2 class="panel-title" id="macos-title">
+          <span class="i18n-tc">舊版 macOS 最後支援的 Office 版本</span>
+          <span class="i18n-sc">旧版 macOS 最后支持的 Office 版本</span>
+          <span class="i18n-en i18n-en-block">Last Supported Office Builds for Older macOS</span>
+        </h2>
+        <p class="panel-subtitle">
+          <span class="i18n-tc">請前往下方 Microsoft 官方更新歷史頁面，並按 <kbd class="mono">Ctrl+F</kbd>（macOS 為 <kbd class="mono">Cmd+F</kbd>）搜尋對應版本號以下載安裝套件。</span>
+          <span class="i18n-sc">请前往下方 Microsoft 官方更新历史页面，并按 <kbd class="mono">Ctrl+F</kbd>（macOS 为 <kbd class="mono">Cmd+F</kbd>）搜索对应版本号以下载安装包。</span>
+          <span class="i18n-en i18n-en-block">Open the official Microsoft update history page below and press <kbd class="mono">Ctrl+F</kbd> (<kbd class="mono">Cmd+F</kbd> on Mac) to find the matching build number.</span>
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>macOS</th>
+                <th>
+                  <span class="i18n-tc">最後支援版本</span>
+                  <span class="i18n-sc">最后支持版本</span>
+                  <span class="i18n-en">Last Build</span>
+                </th>
+                <th>
+                  <span class="i18n-tc">更新月份</span>
+                  <span class="i18n-sc">更新月份</span>
+                  <span class="i18n-en">Release Date</span>
+                </th>
+                <th>
+                  <span class="i18n-tc">搜尋關鍵字</span>
+                  <span class="i18n-sc">搜索关键字</span>
+                  <span class="i18n-en">Search Keyword</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>macOS Ventura (13)</strong></td>
+                <td><span class="badge-ver">16.101</span></td>
+                <td>
+                  <span class="i18n-tc">2025 年 9 月</span>
+                  <span class="i18n-sc">2025 年 9 月</span>
+                  <span class="i18n-en">September 2025</span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-text="16.101">
+                    <span class="mono">16.101</span>
+                    <span class="i18n-tc">複製</span>
+                    <span class="i18n-sc">复制</span>
+                    <span class="i18n-en">Copy</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>macOS Monterey (12)</strong></td>
+                <td><span class="badge-ver">16.88</span></td>
+                <td>
+                  <span class="i18n-tc">2024 年 8 月</span>
+                  <span class="i18n-sc">2024 年 8 月</span>
+                  <span class="i18n-en">August 2024</span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-text="16.88">
+                    <span class="mono">16.88</span>
+                    <span class="i18n-tc">複製</span>
+                    <span class="i18n-sc">复制</span>
+                    <span class="i18n-en">Copy</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="i18n-tc">提示：The September 2025 update (<strong>16.101</strong>) 是最後支援 macOS Ventura (13) 的版本；The August 2024 update (<strong>16.88</strong>) 是最後支援 macOS Monterey (12) 的版本。</span>
+          <span class="i18n-sc">提示：2025 年 9 月更新（<strong>16.101</strong>）是最后支持 macOS Ventura (13) 的版本；2024 年 8 月更新（<strong>16.88</strong>）是最后支持 macOS Monterey (12) 的版本。</span>
+          <span class="i18n-en i18n-en-block">The September 2025 update (<strong>16.101</strong>) is the last build to support macOS Ventura (13). The August 2024 update (<strong>16.88</strong>) is the last build to support macOS Monterey (12).</span>
+        </div>
+
+        <div class="actions-row">
+          <a class="btn btn-primary" href="https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac" target="_blank" rel="noopener noreferrer">
+            <span class="i18n-tc">前往下載頁（Update history for Office for Mac）↗</span>
+            <span class="i18n-sc">前往下载页（Update history for Office for Mac）↗</span>
+            <span class="i18n-en">Download Page (Update History) ↗</span>
+          </a>
+          <a class="btn btn-secondary" href="https://support.microsoft.com/en-us/office/lifecycle/officeinstall/upgrade-macos-to-continue-receiving-microsoft-365-and-office-for-mac-updates" target="_blank" rel="noopener noreferrer">
+            <span class="i18n-tc">官方支援說明 ↗</span>
+            <span class="i18n-sc">官方支持说明 ↗</span>
+            <span class="i18n-en">Microsoft Reference ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Windows 7 Section -->
+      <section class="panel" id="windows7" aria-labelledby="win7-title">
+        <span class="panel-tag">Windows 7</span>
+        <h2 class="panel-title" id="win7-title">
+          <span class="i18n-tc">Windows 7 使用 Office 部署工具（ODT）安裝</span>
+          <span class="i18n-sc">Windows 7 使用 Office 部署工具（ODT）安装</span>
+          <span class="i18n-en i18n-en-block">Windows 7 Installation via Office Deployment Tool (ODT)</span>
+        </h2>
+        <p class="panel-subtitle">
+          <span class="i18n-tc">將 <code class="mono">setup.exe</code>、<code class="mono">office365config.xml</code>（或 <code class="mono">configuration.xml</code>）與 <code class="mono">install_office.bat</code> 放在同一個資料夾中執行。</span>
+          <span class="i18n-sc">将 <code class="mono">setup.exe</code>、<code class="mono">office365config.xml</code>（或 <code class="mono">configuration.xml</code>）与 <code class="mono">install_office.bat</code> 放在同一个文件夹中运行。</span>
+          <span class="i18n-en i18n-en-block">Place <code class="mono">setup.exe</code>, <code class="mono">office365config.xml</code> (or <code class="mono">configuration.xml</code>), and <code class="mono">install_office.bat</code> in the same folder before running.</span>
+        </p>
+
+        <div class="callout callout-warn">
+          <span class="i18n-tc"><strong>重要提醒：</strong>在 Windows 7 上，建議使用 <strong><code class="mono">officesetup.exe</code> 版本 <code class="mono">16.0.14527.20234</code></strong>（解壓後的 <code class="mono">setup.exe</code>），相容性最佳。</span>
+          <span class="i18n-sc"><strong>重要提醒：</strong>在 Windows 7 上，建议使用 <strong><code class="mono">officesetup.exe</code> 版本 <code class="mono">16.0.14527.20234</code></strong>（解压后的 <code class="mono">setup.exe</code>），兼容性最佳。</span>
+          <span class="i18n-en i18n-en-block"><strong>Important:</strong> On Windows 7, it is strongly recommended to use <strong><code class="mono">officesetup.exe</code> version <code class="mono">16.0.14527.20234</code></strong> for best compatibility.</span>
+        </div>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <div class="cmd-label">
+              <span class="i18n-tc">步驟 1：下載安裝檔</span>
+              <span class="i18n-sc">步骤 1：下载安装文件</span>
+              <span class="i18n-en">Step 1: Download Office files</span>
+            </div>
+            <div class="cmd-line">
+              <code>setup.exe /download configuration.xml</code>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="setup.exe /download configuration.xml">Copy</button>
+            </div>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-label">
+              <span class="i18n-tc">步驟 2：安裝 / 套用設定</span>
+              <span class="i18n-sc">步骤 2：安装 / 应用配置</span>
+              <span class="i18n-en">Step 2: Install / Configure</span>
+            </div>
+            <div class="cmd-line">
+              <code>setup.exe /configure configuration.xml</code>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="setup.exe /configure configuration.xml">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <a class="btn btn-primary" href="./install_office.bat" download="install_office.bat" id="btn-download-bat">
+            <span class="i18n-tc">下載 install_office.bat（選單式腳本）</span>
+            <span class="i18n-sc">下载 install_office.bat（菜单式脚本）</span>
+            <span class="i18n-en">Download install_office.bat</span>
+          </a>
+          <a class="btn btn-secondary" href="./office365config.xml" download="office365config.xml" id="btn-download-template-xml">
+            <span class="i18n-tc">下載預設範本 office365config.xml</span>
+            <span class="i18n-sc">下载默认模板 office365config.xml</span>
+            <span class="i18n-en">Download Default office365config.xml</span>
+          </a>
+        </div>
+
+        <details>
+          <summary>
+            <span class="i18n-tc">預覽 install_office.bat 內容（自動檢查 setup.exe 與 XML 檔名）</span>
+            <span class="i18n-sc">预览 install_office.bat 内容（自动检查 setup.exe 与 XML 文件名）</span>
+            <span class="i18n-en">Preview install_office.bat (auto-checks setup.exe &amp; XML file)</span>
+          </summary>
+          <pre class="code-pre" id="bat-preview"></pre>
+        </details>
+      </section>
+
+      <!-- Interactive XML Builder -->
+      <section class="panel" id="xml-builder" aria-labelledby="builder-title">
+        <div class="panel-header">
+          <div>
+            <span class="panel-tag">Interactive Tool</span>
+            <h2 class="panel-title" id="builder-title">
+              <span class="i18n-tc">互動式 office365config.xml 產生器</span>
+              <span class="i18n-sc">交互式 office365config.xml 生成器</span>
+              <span class="i18n-en i18n-en-block">Interactive office365config.xml Builder</span>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-xml">
+            <span class="i18n-tc">重設預設值</span>
+            <span class="i18n-sc">重置默认值</span>
+            <span class="i18n-en">Reset Defaults</span>
+          </button>
+        </div>
+        <p class="panel-subtitle">
+          <span class="i18n-tc">勾選想安裝的 Office 元件與語言，並可選擇是否鎖定 <code class="mono">Version</code> 與 <code class="mono">Channel</code>；右側會即時產生乾淨、無重複項目的 XML（已移除原始範本中的重複 <code class="mono">&lt;ExcludeApp&gt;</code>）。</span>
+          <span class="i18n-sc">勾选想安装的 Office 组件与语言，并可选择是否锁定 <code class="mono">Version</code> 与 <code class="mono">Channel</code>；右侧会实时生成干净、无重复项的 XML（已移除原始模板中的重复 <code class="mono">&lt;ExcludeApp&gt;</code>）。</span>
+          <span class="i18n-en i18n-en-block">Select apps, languages, architecture, and optional version/channel pinning. The XML updates live on the right with duplicate <code class="mono">&lt;ExcludeApp&gt;</code> entries removed.</span>
+        </p>
+
+        <div class="builder-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <h3 class="control-title">
+                <span class="i18n-tc">1. 要安裝的 Office 元件（未勾選會加上 &lt;ExcludeApp&gt;）</span>
+                <span class="i18n-sc">1. 要安装的 Office 组件（未勾选会加上 &lt;ExcludeApp&gt;）</span>
+                <span class="i18n-en">1. Apps to Install (unchecked apps become &lt;ExcludeApp&gt;)</span>
+              </h3>
+              <div class="check-grid" id="apps-grid"></div>
+            </div>
+
+            <div class="control-group">
+              <h3 class="control-title">
+                <span class="i18n-tc">2. 安裝語言（Language ID）</span>
+                <span class="i18n-sc">2. 安装语言（Language ID）</span>
+                <span class="i18n-en">2. Languages (Language ID)</span>
+              </h3>
+              <div class="check-grid check-grid-langs" id="langs-grid"></div>
+              <div style="margin-top: 10px;">
+                <label class="field-label" for="custom-lang-input">
+                  <span class="i18n-tc">自訂 Language ID（可填多個，以逗號分隔）</span>
+                  <span class="i18n-sc">自定义 Language ID（可填多个，以逗号分隔）</span>
+                  <span class="i18n-en">Custom Language ID (comma-separated)</span>
+                </label>
+                <input type="text" class="text-input" id="custom-lang-input" placeholder="e.g. ja-jp, fr-fr, ko-kr">
+                <p class="field-help">
+                  <span class="i18n-tc">範例：<code class="mono">ja-jp</code>（日文）、<code class="mono">ko-kr</code>（韓文）、<code class="mono">es-es</code>（西文）、<code class="mono">fr-fr</code>（法文）</span>
+                  <span class="i18n-sc">示例：<code class="mono">ja-jp</code>（日文）、<code class="mono">ko-kr</code>（韩文）、<code class="mono">es-es</code>（西文）、<code class="mono">fr-fr</code>（法文）</span>
+                  <span class="i18n-en">Examples: <code class="mono">ja-jp</code>, <code class="mono">ko-kr</code>, <code class="mono">es-es</code>, <code class="mono">fr-fr</code></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <h3 class="control-title">
+                <span class="i18n-tc">3. 架構與版本鎖定（選填）</span>
+                <span class="i18n-sc">3. 架构与版本锁定（选填）</span>
+                <span class="i18n-en">3. Edition &amp; Optional Version Pinning</span>
+              </h3>
+              <div class="input-row">
+                <div>
+                  <label class="field-label" for="edition-select">OfficeClientEdition</label>
+                  <select class="select-input" id="edition-select">
+                    <option value="64" selected>64-bit (64)</option>
+                    <option value="32">32-bit (32)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="product-input">Product ID</label>
+                  <input type="text" class="text-input" id="product-input" value="O365ProPlusRetail">
+                </div>
+              </div>
+
+              <label class="check-pill" style="margin-top: 12px;">
+                <input type="checkbox" id="pin-version-toggle">
+                <span>
+                  <span class="i18n-tc">鎖定 Version 與 Channel（舊版 Windows 7 需要時啟用）</span>
+                  <span class="i18n-sc">锁定 Version 与 Channel（旧版 Windows 7 需要时启用）</span>
+                  <span class="i18n-en">Pin Version &amp; Channel (optional for Win 7)</span>
+                </span>
+              </label>
+
+              <div class="input-row" style="margin-top: 10px;">
+                <div>
+                  <label class="field-label" for="version-input">Version</label>
+                  <input type="text" class="text-input" id="version-input" value="16.0.12325.20298" disabled>
+                </div>
+                <div>
+                  <label class="field-label" for="channel-input">Channel</label>
+                  <input type="text" class="text-input" id="channel-input" value="Monthly" disabled>
+                </div>
+              </div>
+
+              <label class="check-pill" style="margin-top: 12px;">
+                <input type="checkbox" id="keep-comments-toggle" checked>
+                <span>
+                  <span class="i18n-tc">以 XML 註解保留未安裝項目（方便日後手動註解/取消註解）</span>
+                  <span class="i18n-sc">以 XML 注释保留未安装项目（方便日后手动注释/取消注释）</span>
+                  <span class="i18n-en">Keep toggled items as XML comments for easy manual editing</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Output -->
+          <div>
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span>office365config.xml</span>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-xml">
+                    <span class="i18n-tc">複製 XML</span>
+                    <span class="i18n-sc">复制 XML</span>
+                    <span class="i18n-en">Copy</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-download-xml">
+                    <span class="i18n-tc">下載 XML</span>
+                    <span class="i18n-sc">下载 XML</span>
+                    <span class="i18n-en">Download</span>
+                  </button>
+                </div>
+              </div>
+              <pre class="code-pre" id="xml-output"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manual XML Comment/Uncomment Guide -->
+      <section class="panel" id="xml-guide" aria-labelledby="guide-title">
+        <span class="panel-tag">How-To</span>
+        <h2 class="panel-title" id="guide-title">
+          <span class="i18n-tc">如何手動註解 / 取消註解 XML 標籤</span>
+          <span class="i18n-sc">如何手动注释 / 取消注释 XML 标签</span>
+          <span class="i18n-en i18n-en-block">How to Comment / Uncomment XML Tags</span>
+        </h2>
+        <p class="panel-subtitle">
+          <span class="i18n-tc">在 XML 中，<code class="mono">&lt;!-- ... --&gt;</code> 代表註解（會被安裝程式忽略）。</span>
+          <span class="i18n-sc">在 XML 中，<code class="mono">&lt;!-- ... --&gt;</code> 代表注释（会被安装程序忽略）。</span>
+          <span class="i18n-en i18n-en-block">In XML, anything wrapped in <code class="mono">&lt;!-- ... --&gt;</code> is a comment and ignored by <code class="mono">setup.exe</code>.</span>
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <span class="i18n-tc">標籤種類</span>
+                  <span class="i18n-sc">标签类型</span>
+                  <span class="i18n-en">Tag Type</span>
+                </th>
+                <th>
+                  <span class="i18n-tc">有註解 <code class="mono">&lt;!-- ... --&gt;</code></span>
+                  <span class="i18n-sc">有注释 <code class="mono">&lt;!-- ... --&gt;</code></span>
+                  <span class="i18n-en">Commented Out</span>
+                </th>
+                <th>
+                  <span class="i18n-tc">沒有註解（生效中）</span>
+                  <span class="i18n-sc">没有注释（生效中）</span>
+                  <span class="i18n-en">Uncommented (Active)</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="mono">&lt;ExcludeApp ID="..." /&gt;</code></td>
+                <td>
+                  <span class="i18n-tc"><strong>要安裝</strong>該軟體（例如 <code class="mono">&lt;!-- &lt;ExcludeApp ID="Word" /&gt; --&gt;</code>）</span>
+                  <span class="i18n-sc"><strong>要安装</strong>该软件（例如 <code class="mono">&lt;!-- &lt;ExcludeApp ID="Word" /&gt; --&gt;</code>）</span>
+                  <span class="i18n-en"><strong>Will INSTALL</strong> the app</span>
+                </td>
+                <td>
+                  <span class="i18n-tc"><strong>排除不安裝</strong>該軟體（例如 <code class="mono">&lt;ExcludeApp ID="Access" /&gt;</code>）</span>
+                  <span class="i18n-sc"><strong>排除不安装</strong>该软件（例如 <code class="mono">&lt;ExcludeApp ID="Access" /&gt;</code>）</span>
+                  <span class="i18n-en"><strong>Will EXCLUDE</strong> the app</span>
+                </td>
+              </tr>
+              <tr>
+                <td><code class="mono">&lt;Language ID="..." /&gt;</code></td>
+                <td>
+                  <span class="i18n-tc"><strong>不安裝</strong>該語言（例如 <code class="mono">&lt;!-- &lt;Language ID="en-us" /&gt; --&gt;</code>）</span>
+                  <span class="i18n-sc"><strong>不安装</strong>该语言（例如 <code class="mono">&lt;!-- &lt;Language ID="en-us" /&gt; --&gt;</code>）</span>
+                  <span class="i18n-en"><strong>Will SKIP</strong> the language</span>
+                </td>
+                <td>
+                  <span class="i18n-tc"><strong>要安裝</strong>該語言（例如 <code class="mono">&lt;Language ID="zh-tw" /&gt;</code>）</span>
+                  <span class="i18n-sc"><strong>要安装</strong>该语言（例如 <code class="mono">&lt;Language ID="zh-tw" /&gt;</code>）</span>
+                  <span class="i18n-en"><strong>Will INSTALL</strong> the language</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="guide-list">
+          <li>
+            <span class="i18n-tc">如有需要鎖定舊版 Windows 7 專用版本，請在 <code class="mono">&lt;Add&gt;</code> 標籤加上：<code class="mono">Version="16.0.12325.20298" OfficeClientEdition="64" Channel="Monthly"</code></span>
+            <span class="i18n-sc">如有需要锁定旧版 Windows 7 专用版本，请在 <code class="mono">&lt;Add&gt;</code> 标签加上：<code class="mono">Version="16.0.12325.20298" OfficeClientEdition="64" Channel="Monthly"</code></span>
+            <span class="i18n-en">If needed for Windows 7, add these attributes on <code class="mono">&lt;Add&gt;</code>: <code class="mono">Version="16.0.12325.20298" OfficeClientEdition="64" Channel="Monthly"</code></span>
+          </li>
+          <li>
+            <span class="i18n-tc">使用 VS Code 或記事本編輯後，請儲存為 <strong>UTF-8</strong> 編碼，再交由 <code class="mono">install_office.bat</code> 或 <code class="mono">setup.exe</code> 執行。</span>
+            <span class="i18n-sc">使用 VS Code 或记事本编辑后，请保存为 <strong>UTF-8</strong> 编码，再交由 <code class="mono">install_office.bat</code> 或 <code class="mono">setup.exe</code> 运行。</span>
+            <span class="i18n-en">Save the edited XML as <strong>UTF-8</strong> before running <code class="mono">install_office.bat</code> or <code class="mono">setup.exe</code>.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- AI Support Prompt -->
+      <section class="panel" id="ai-prompt" aria-labelledby="prompt-title">
+        <span class="panel-tag">AI Assistant</span>
+        <h2 class="panel-title" id="prompt-title">
+          <span class="i18n-tc">AI 協助修改 office365config.xml 的 Prompt</span>
+          <span class="i18n-sc">AI 协助修改 office365config.xml 的 Prompt</span>
+          <span class="i18n-en i18n-en-block">Copy-Ready AI Prompt to Customize office365config.xml</span>
+        </h2>
+        <p class="panel-subtitle">
+          <span class="i18n-tc">複製下方 Prompt 貼給 ChatGPT、Gemini 或 Claude，並填寫你的需求即可產生修正後的 XML。內容會自動帶入你目前在上方產生的 XML！</span>
+          <span class="i18n-sc">复制下方 Prompt 贴给 ChatGPT、Gemini 或 Claude，并填写你的需求即可生成修正后的 XML。内容会自动带入你目前在上方生成的 XML！</span>
+          <span class="i18n-en i18n-en-block">Copy this prompt into ChatGPT, Gemini, or Claude with your requested changes. It automatically embeds the XML generated above.</span>
+        </p>
+
+        <div class="code-panel">
+          <div class="code-toolbar">
+            <span>
+              <span class="i18n-tc">AI Prompt（會隨語言與上方 XML 自動更新）</span>
+              <span class="i18n-sc">AI Prompt（会随语言与上方 XML 自动更新）</span>
+              <span class="i18n-en">AI Prompt (syncs with language &amp; XML above)</span>
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-copy-prompt">
+              <span class="i18n-tc">複製 Prompt</span>
+              <span class="i18n-sc">复制 Prompt</span>
+              <span class="i18n-en">Copy Prompt</span>
+            </button>
+          </div>
+          <pre class="prompt-pre" id="prompt-output"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 scg990129</span>
+    <a href="https://github.com/scg990129/scg990129.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

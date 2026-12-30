@@ -1,0 +1,37 @@
+<Configuration>
+    <Add SourcePath="" OfficeClientEdition="64">
+        <!--
+            Windows 7 建議搭配 officesetup.exe 版本 16.0.14527.20234
+            如有需要鎖定舊版 Office 與更新頻道，可將上方 <Add> 行改為：
+            <Add SourcePath="" OfficeClientEdition="64" Channel="Monthly" Version="16.0.12325.20298">
+        -->
+        <Product ID="O365ProPlusRetail">
+            <!-- 語言設定：移除註解即可安裝，加上註解則排除 -->
+            <!-- <Language ID="en-us" /> -->
+            <Language ID="zh-tw" />
+            <!-- <Language ID="zh-cn" /> -->
+
+            <!-- Office 元件：加上註解代表「要安裝」，移除註解代表「排除不裝」 -->
+            <ExcludeApp ID="Access" />
+            <!-- <ExcludeApp ID="Excel" /> -->
+            <ExcludeApp ID="Groove" />
+            <ExcludeApp ID="InfoPath" />
+            <ExcludeApp ID="Lync" />
+            <ExcludeApp ID="OneDrive" />
+            <ExcludeApp ID="OneNote" />
+            <ExcludeApp ID="Outlook" />
+            <!-- <ExcludeApp ID="PowerPoint" /> -->
+            <ExcludeApp ID="Project" />
+            <ExcludeApp ID="Publisher" />
+            <ExcludeApp ID="SharePointDesigner" />
+            <ExcludeApp ID="Teams" />
+            <ExcludeApp ID="Visio" />
+            <!-- <ExcludeApp ID="Word" /> -->
+        </Product>
+    </Add>
+</Configuration>
+
+<!--
+  Download:  .\setup.exe /download office365config.xml
+  Configure: .\setup.exe /configure office365config.xml
+-->
